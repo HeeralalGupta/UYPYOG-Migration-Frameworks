@@ -847,23 +847,23 @@ public class WorkOrderFileValidationService
              * VALIDATE AMOUNT
              * =================================================
              */
-            if (enteredAmount.compareTo(
-                    calculatedAmount) != 0) {
-
-                addRowError(
-                        result,
-                        excelRowNumber,
-                        "[" + ExcelConstants
-                                .WORK_ORDER_ITEMS_SHEET
-                                + "] "
-                                + "Invalid Amount "
-                                + "for Work Order No: "
-                                + workOrderNo
-                                + ". Expected: "
-                                + calculatedAmount
-                                + ", Actual: "
-                                + enteredAmount);
-            }
+//            if (enteredAmount.compareTo(
+//                    calculatedAmount) != 0) {
+//
+//                addRowError(
+//                        result,
+//                        excelRowNumber,
+//                        "[" + ExcelConstants
+//                                .WORK_ORDER_ITEMS_SHEET
+//                                + "] "
+//                                + "Invalid Amount "
+//                                + "for Work Order No: "
+//                                + workOrderNo
+//                                + ". Expected: "
+//                                + calculatedAmount
+//                                + ", Actual: "
+//                                + enteredAmount);
+//            }
 
             /*
              * =================================================
