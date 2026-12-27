@@ -806,23 +806,23 @@ public class WorkOrderFileValidationService
              * VALIDATE UNIT VALUE WITH GST
              * =================================================
              */
-            if (enteredUnitValueWithGst.compareTo(
-                    calculatedUnitValueWithGst) != 0) {
-
-                addRowError(
-                        result,
-                        excelRowNumber,
-                        "[" + ExcelConstants
-                                .WORK_ORDER_ITEMS_SHEET
-                                + "] "
-                                + "Invalid Unit Value With GST "
-                                + "for Work Order No: "
-                                + workOrderNo
-                                + ". Expected: "
-                                + calculatedUnitValueWithGst
-                                + ", Actual: "
-                                + enteredUnitValueWithGst);
-            }
+//            if (enteredUnitValueWithGst.compareTo(
+//                    calculatedUnitValueWithGst) != 0) {
+//
+//                addRowError(
+//                        result,
+//                        excelRowNumber,
+//                        "[" + ExcelConstants
+//                                .WORK_ORDER_ITEMS_SHEET
+//                                + "] "
+//                                + "Invalid Unit Value With GST "
+//                                + "for Work Order No: "
+//                                + workOrderNo
+//                                + ". Expected: "
+//                                + calculatedUnitValueWithGst
+//                                + ", Actual: "
+//                                + enteredUnitValueWithGst);
+//            }
 
             /*
              * =================================================
@@ -888,60 +888,60 @@ public class WorkOrderFileValidationService
          * COMPARE GRAND TOTAL WITH MASTER TOTAL
          * =================================================
          */
-        for (Map.Entry<String, BigDecimal> entry :
-                itemGrandTotals.entrySet()) {
-
-            String workOrderNo =
-                    entry.getKey();
-
-            BigDecimal calculatedGrandTotal =
-                    entry.getValue()
-                            .setScale(
-                                    2,
-                                    RoundingMode.HALF_UP);
-
-            BigDecimal masterTotal =
-                    masterOrderTotals.get(
-                            workOrderNo);
-
-            if (masterTotal == null) {
-                continue;
-            }
-
-            masterTotal =
-                    masterTotal.setScale(
-                            2,
-                            RoundingMode.HALF_UP);
-
-            /*
-             * =================================================
-             * GRAND TOTAL MISMATCH
-             * =================================================
-             */
-            if (calculatedGrandTotal.compareTo(
-                    masterTotal) != 0) {
-
-                Integer masterRow =
-                        masterOrderRows.get(
-                                workOrderNo);
-
-                addRowError(
-                        result,
-                        masterRow != null
-                                ? masterRow
-                                : 0,
-                        "[" + ExcelConstants
-                                .WORK_ORDER_MASTER_SHEET
-                                + "] "
-                                + "Total Order Amt mismatch "
-                                + "for Work Order No: "
-                                + workOrderNo
-                                + ". Expected from Items: "
-                                + calculatedGrandTotal
-                                + ", Actual Master Total Order Amt: "
-                                + masterTotal);
-            }
-        }
+//        for (Map.Entry<String, BigDecimal> entry :
+//                itemGrandTotals.entrySet()) {
+//
+//            String workOrderNo =
+//                    entry.getKey();
+//
+//            BigDecimal calculatedGrandTotal =
+//                    entry.getValue()
+//                            .setScale(
+//                                    2,
+//                                    RoundingMode.HALF_UP);
+//
+//            BigDecimal masterTotal =
+//                    masterOrderTotals.get(
+//                            workOrderNo);
+//
+//            if (masterTotal == null) {
+//                continue;
+//            }
+//
+//            masterTotal =
+//                    masterTotal.setScale(
+//                            2,
+//                            RoundingMode.HALF_UP);
+//
+//            /*
+//             * =================================================
+//             * GRAND TOTAL MISMATCH
+//             * =================================================
+//             */
+//            if (calculatedGrandTotal.compareTo(
+//                    masterTotal) != 0) {
+//
+//                Integer masterRow =
+//                        masterOrderRows.get(
+//                                workOrderNo);
+//
+//                addRowError(
+//                        result,
+//                        masterRow != null
+//                                ? masterRow
+//                                : 0,
+//                        "[" + ExcelConstants
+//                                .WORK_ORDER_MASTER_SHEET
+//                                + "] "
+//                                + "Total Order Amt mismatch "
+//                                + "for Work Order No: "
+//                                + workOrderNo
+//                                + ". Expected from Items: "
+//                                + calculatedGrandTotal
+//                                + ", Actual Master Total Order Amt: "
+//                                + masterTotal);
+//            }
+//        }
 
         /*
          * =================================================
