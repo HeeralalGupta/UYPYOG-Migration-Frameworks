@@ -683,27 +683,6 @@ public class PurchaseOrderRowValidator implements MigrationRowValidator {
                                 + orderDateFinancialYear);
             }
         }
-
-        /*
-         * Validate against Sanction Date
-         */
-        if (!sanctionDate.isEmpty()
-                && isValidDate(sanctionDate)) {
-
-            String sanctionDateFinancialYear =
-                    getFinancialYearFromDate(
-                            parseDate(sanctionDate));
-
-            if (!financialYear.equals(
-                    sanctionDateFinancialYear)) {
-
-                validationError.getErrors().add(
-                        "Purchase Order Number financial year "
-                                + financialYear
-                                + " does not match Sanction Date financial year "
-                                + sanctionDateFinancialYear);
-            }
-        }
     }
     
     private Date parseDate(String value) {
