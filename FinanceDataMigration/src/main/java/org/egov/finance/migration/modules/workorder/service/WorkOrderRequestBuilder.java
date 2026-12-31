@@ -23,6 +23,7 @@ public class WorkOrderRequestBuilder {
         /*
          * Work Order information
          */
+        request.setSanctionNumber(record.getTenderNumber());
         request.setOrderNumber(record.getWorkOrderNo());
         request.setName(record.getWorkOrderName());
         request.setOrderDate(record.getWorkOrderDate());
@@ -55,7 +56,6 @@ public class WorkOrderRequestBuilder {
         /*
          * Approval information
          */
-        request.setSanctionNumber(record.getWorkOrderIssuingAuthority());
         request.setSanctionDate(record.getSanctionDate());
 
         /*

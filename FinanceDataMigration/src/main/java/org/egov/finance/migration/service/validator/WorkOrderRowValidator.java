@@ -732,27 +732,6 @@ public class WorkOrderRowValidator implements MigrationRowValidator {
                                 + orderDateFinancialYear);
             }
         }
-
-        /*
-         * Validate Work Order No. against Sanction Date
-         */
-        if (!sanctionDate.isEmpty()
-                && isValidDate(sanctionDate)) {
-
-            String sanctionDateFinancialYear =
-                    getFinancialYearFromDate(
-                            parseDate(sanctionDate));
-
-            if (!financialYear.equals(
-                    sanctionDateFinancialYear)) {
-
-                validationError.getErrors().add(
-                        "Work Order No. financial year "
-                                + financialYear
-                                + " does not match Sanction Date financial year "
-                                + sanctionDateFinancialYear);
-            }
-        }
     }
     private Date parseDate(String value) {
 
